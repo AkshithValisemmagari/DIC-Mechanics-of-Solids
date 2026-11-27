@@ -1,4 +1,4 @@
-**DIC Studio — interactive Virtual Solid Mechanics Lab**
+**DIC Studio - interactive Virtual Solid Mechanics Lab**
 
 DIC Studio is an interactive Python lab for exploring how solid mechanics, synthetic images, and Digital Image Correlation (DIC) fit together.
 
