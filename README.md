@@ -1,9 +1,10 @@
 **DIC Studio — interactive Virtual Solid Mechanics Lab**
 
-A reproducible Python project that creates analytical deformation fields,
-turns them into synthetic speckle-image experiments, independently measures
-motion with subpixel Digital Image Correlation (DIC), recovers strain and
-stress, and quantifies errors and imaging robustness.
+DIC Studio is an interactive Python lab for exploring how solid mechanics, synthetic images, and Digital Image Correlation (DIC) fit together.
+
+For flat specimens, the lab calculates analytical displacement, strain, and stress fields; creates before-and-after speckle images; estimates displacement from those images with subpixel DIC; derives strain and plane stress; and compares the recovered values with the analytical solution.
+
+The interactive lab includes an axial bar, cantilever, plate with a hole, pure bending, and square-section torsion. The square-torsion experiment uses a separate synthetic stereo-DIC workflow to reconstruct visible-surface motion and strain. Circular-shaft torsion is an analytical-only backend module; it is not a selectable specimen in the current interface.
 
 The mechanics-to-measurement workflow is implemented, with a local interactive interface.
 Choose one object, material, geometry and load, then run that experiment.
