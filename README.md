@@ -14,6 +14,30 @@ flat specimens. Analytical circular-shaft torsion remains a backend module for
 compatibility; it is not a selectable specimen in the current interface.
 The batch commands generate benchmark and robustness reports under `outputs/`.
 
+## How the code flows
+
+The interactive lab starts in `main.py`, which launches `lab_server.py`. The server delivers the browser app from `web/`, validates submitted settings through `lab_config.py`, and runs each experiment in a background worker.
+
+For flat-specimen DIC, the main calculation follows this path:
+
+```text
+lab_config.py → mechanics.py → speckle.py → image_preprocessing.py
+             → dic.py → strain.py → stress.py → validation.py
+```
+
+`mechanics.py` defines the analytical specimen fields. `speckle.py` uses the displacement field to synthesize a deformed speckle image, with optional camera effects. `dic.py` estimates displacement from the images alone using correlation and subpixel refinement. The analytical solution is evaluated afterward by `validation.py` to compare against measured displacement, strain, and stress.
+
+Square-section torsion follows a separate stereo workflow:
+
+```text
+square_torsion.py → stereo_camera.py → stereo_dic.py
+                  → stereo_experiment.py → results and exports
+```
+
+It generates four synthetic camera images, matches points across cameras and time, reconstructs 3D surface motion, and estimates surface strain. Analytical truth is used after reconstruction for validation. The circular-shaft torsion module is analytical-only.
+
+For batch work, `run_project.py` loads benchmark configurations and calls `pipeline.py`; optional repeated trials are implemented in `experiments/robustness.py`. The browser interface in `web/` presents interactive results, while Python reporting modules generate saved plots and reports.
+
 **Project report**
 
 The project report describes the mechanics models, synthetic image generation,
