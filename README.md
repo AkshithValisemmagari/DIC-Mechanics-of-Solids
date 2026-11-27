@@ -10,10 +10,12 @@ The mechanics-to-measurement workflow is implemented, with a local interactive i
 Choose one object, material, geometry and load, then run that experiment.
 The five interactive specimens are axial bar, cantilever, plate with a hole,
 pure bending, and square-section torsion with synthetic stereo DIC.
-Measurement-line comparisons and paired noise experiments are available for
-flat specimens. Analytical circular-shaft torsion remains a backend module for
-compatibility; it is not a selectable specimen in the current interface.
-The batch commands generate benchmark and robustness reports under `outputs/`.
+
+**Project report**
+
+The project report describes the mechanics models, synthetic image generation,
+flat and stereo DIC workflows, validation, results, and limitations. [Read the
+report](reports/DIC_MOS.pdf).
 
 ## How the code flows
 
@@ -38,12 +40,6 @@ square_torsion.py → stereo_camera.py → stereo_dic.py
 It generates four synthetic camera images, matches points across cameras and time, reconstructs 3D surface motion, and estimates surface strain. Analytical truth is used after reconstruction for validation. The circular-shaft torsion module is analytical-only.
 
 For batch work, `run_project.py` loads benchmark configurations and calls `pipeline.py`; optional repeated trials are implemented in `experiments/robustness.py`. The browser interface in `web/` presents interactive results, while Python reporting modules generate saved plots and reports.
-
-**Project report**
-
-The project report describes the mechanics models, synthetic image generation,
-flat and stereo DIC workflows, validation, results, and limitations. [Read the
-report](reports/DIC_MOS.pdf).
 
 **Start here**
 
